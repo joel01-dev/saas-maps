@@ -1,0 +1,93 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  passwordHash  String
+  name          String?
+  role          UserRole  @default(USER)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  subscriptions Subscription[]
+  searches      Search[]
+}
+
+enum UserRole {
+  USER
+  ADMIN
+  PARTNER
+}
+
+model Subscription {
+  id        String   @id @default(uuid())
+  userId    String
+  plan      Plan     @default(BASIC)
+  status    String   @default("active")
+  expiresAt DateTime?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+enum Plan {
+  BASIC
+  PRO
+  ENTERPRISE
+}
+
+model Search {
+  id             String   @id @default(uuid())
+  userId         String
+  location       Json
+  radius         Int      @default(5000)
+  category       String?
+  results        Json?
+  scoreThreshold Int      @default(30)
+  createdAt      DateTime @default(now())
+  user           User     @relation(fields: [userId], references: [id])
+}
+
+model Establishment {
+  id                String   @id @default(uuid())
+  googlePlaceId     String   @unique
+  name              String
+  address           String
+  location          Json
+  phone             String?
+  categories        String[]
+  website           String?
+  socialProfiles    Json?
+  digitalPresence   DigitalPresence?
+  leads             Lead[]
+  aiScore           Int?
+  lastUpdated       DateTime @default(now())
+  verified          Boolean  @default(false)
+}
+
+model DigitalPresence {
+  id              String  @id @default(uuid())
+  establishmentId String  @unique
+  hasWebsite      Boolean @default(false)
+  websiteUrl      String?
+  hasSocial       Boolean @default(false)
+  socialHandles   Json?
+  socialActive    Boolean @default(false)
+  score           Int     @default(0)
+  establishment   Establishment @relation(fields: [establishmentId], references: [id])
+}
+
+model Lead {
+  id              String   @id @default(uuid())
+  establishmentId String
+  score           Int
+  contactInfo     Json?
+  status          String   @default("new")
+  createdAt       DateTime @default(now())
+  establishment   Establishment @relation(fields: [establishmentId], references: [id])
+}
