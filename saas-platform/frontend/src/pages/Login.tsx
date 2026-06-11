@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../lib/api';
+import { useAuth } from '../stores/useAuth';
 import { Button } from '../components/Button';
 import { Mail, Lock, User, LogIn, UserPlus, Eye, EyeOff, ArrowRight } from 'lucide-react';
 
@@ -10,6 +11,7 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
+  const authLogin = useAuth((s) => s.login);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -17,8 +19,7 @@ export default function Login() {
 
     try {
       const response = await api.post(isLogin ? '/auth/login' : '/auth/register', formData);
-      localStorage.setItem('token', response.data.token);
-      localStorage.setItem('user', JSON.stringify(response.data.user));
+      authLogin(response.data.token, response.data.user);
       navigate('/dashboard');
     } catch (error: any) {
       alert(error.response?.data?.error || 'Erro ao fazer login');

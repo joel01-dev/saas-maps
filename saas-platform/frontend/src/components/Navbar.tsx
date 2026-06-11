@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, MapPin, User, LogOut, Settings } from 'lucide-react';
+import { useAuth } from '../stores/useAuth';
+import { Menu, X, ChevronDown, MapPin, User, LogOut, LogIn, Settings } from 'lucide-react';
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: 'LayoutDashboard' },
@@ -11,6 +12,7 @@ export default function Navbar() {
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const { user, isAuthenticated, logout } = useAuth();
 
   const isActive = (href: string) => location.pathname === href;
 
@@ -76,26 +78,36 @@ export default function Navbar() {
                   <div className="fixed inset-0 z-10" onClick={() => setUserMenuOpen(false)} />
                   <div className="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-lg border border-surface-200 overflow-hidden z-20 animate-scale-in origin-top-right">
                     <div className="p-3 border-b border-surface-100">
-                      <p className="text-sm font-semibold text-surface-900">Olá, Usuário</p>
-                      <p className="text-xs text-surface-500">admin@saasmaps.com</p>
+                      <p className="text-sm font-semibold text-surface-900">
+                        {user?.name || 'Olá, Usuário'}
+                      </p>
+                      <p className="text-xs text-surface-500">
+                        {user?.email || 'convidado@saasmaps.com'}
+                      </p>
                     </div>
                     <div className="p-1">
-                      {[
-                        { icon: <Settings className="w-4 h-4" />, label: 'Configurações' },
-                        { icon: <LogOut className="w-4 h-4" />, label: 'Sair', danger: true },
-                      ].map((item, i) => (
+                      <button className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors text-surface-700 hover:bg-surface-100">
+                        <Settings className="w-4 h-4" />
+                        Configurações
+                      </button>
+                      {isAuthenticated ? (
                         <button
-                          key={i}
-                          className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${
-                            item.danger
-                              ? 'text-red-600 hover:bg-red-50'
-                              : 'text-surface-700 hover:bg-surface-100'
-                          }`}
+                          onClick={logout}
+                          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors text-red-600 hover:bg-red-50"
                         >
-                          {item.icon}
-                          {item.label}
+                          <LogOut className="w-4 h-4" />
+                          Sair
                         </button>
-                      ))}
+                      ) : (
+                        <Link
+                          to="/login"
+                          onClick={() => setUserMenuOpen(false)}
+                          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors text-primary-600 hover:bg-primary-50"
+                        >
+                          <LogIn className="w-4 h-4" />
+                          Entrar
+                        </Link>
+                      )}
                     </div>
                   </div>
                 </>

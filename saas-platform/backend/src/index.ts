@@ -6,6 +6,7 @@ import dotenv from 'dotenv';
 import { initRedis } from './lib/redis';
 import { prisma } from './lib/prisma';
 import routes from './routes';
+import { errorHandler } from './middleware/error.middleware';
 
 dotenv.config();
 
@@ -20,6 +21,7 @@ app.use(express.urlencoded({ limit: '10mb', extended: true }));
 
 app.get('/health', (_, res) => res.json({ status: 'ok', timestamp: new Date().toISOString() }));
 app.use('/api/v1', routes);
+app.use(errorHandler);
 
 async function startServer() {
   try {

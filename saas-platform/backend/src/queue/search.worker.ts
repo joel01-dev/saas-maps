@@ -19,38 +19,56 @@ const searchWorker = new Worker('search', async (job) => {
       social
     });
     
-    await prisma.establishment.upsert({
+    // CORRIGIDO: upsert retorna o registro completo; usamos o UUID do banco
+    const establishment = await prisma.establishment.upsert({
       where: { googlePlaceId: place.place_id },
-      update: {},
+      update: {
+        aiScore,
+        lastUpdated: new Date(),
+      },
       create: {
         googlePlaceId: place.place_id,
         name: place.name,
         address: place.vicinity,
-        location: place.geometry.location,
+        location: place.geometry.location as any,
         categories: [category || 'establishment'],
         website: website.url || null,
-        socialProfiles: social.handles,
+        socialProfiles: social.handles as any,
         aiScore
       }
     });
     
+    // CORRIGIDO: usa establishment.id (UUID) em vez de place.place_id
     if (aiScore < 40) {
-      await prisma.lead.create({
-        data: {
-          establishmentId: place.place_id,
+      await prisma.lead.upsert({
+        where: {
+          establishmentId: establishment.id,
+        },
+        update: {
           score: aiScore,
-          status: 'new'
-        }
+        },
+        create: {
+          establishmentId: establishment.id,
+          score: aiScore,
+          status: 'new',
+        },
       });
     }
   }
 }, {
-  connection: { host: process.env.REDIS_HOST || 'localhost', port: 6379 },
+  connection: {
+    host: process.env.REDIS_HOST || 'localhost',
+    port: Number(process.env.REDIS_PORT) || 6379,
+  },
   concurrency: 5
 });
 
 searchWorker.on('completed', (job) => {
-  console.log(`Job ${job.id} completed`);
+  console.log(`[Worker] Job ${job.id} completed successfully`);
+});
+
+searchWorker.on('failed', (job, err) => {
+  console.error(`[Worker] Job ${job?.id} failed:`, err.message);
 });
 
 export default searchWorker;
