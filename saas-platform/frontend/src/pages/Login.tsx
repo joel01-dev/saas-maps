@@ -30,39 +30,34 @@ export default function Login() {
 
   return (
     <div className="auth-bg min-h-screen flex items-center justify-center p-4 animate-fade-in">
-      {/* Floating shapes */}
-      <div className="absolute top-20 left-10 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl animate-float" />
-      <div className="absolute bottom-20 right-10 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl animate-float-delayed" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-cyan-500/5 rounded-full blur-3xl animate-pulse-soft" />
-
       {/* Card */}
-      <div className="relative z-10 w-full max-w-md animate-scale-in">
+      <div className="relative z-10 w-full max-w-sm animate-scale-in">
         {/* Glass card */}
-        <div className="glass-dark rounded-3xl p-8 shadow-2xl border border-white/10">
-          {/* Logo */}
-          <div className="flex justify-center mb-8">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
-              <LogIn className="w-7 h-7 text-white" />
+        <div className="glass-dark rounded-2xl p-8 shadow-2xl border border-white/10">
+          {/* Avatar */}
+          <div className="flex justify-center mb-6">
+            <div className="w-16 h-16 rounded-full bg-gradient-to-br from-zinc-600 to-zinc-700 flex items-center justify-center shadow-lg ring-2 ring-white/10">
+              <User className="w-8 h-8 text-zinc-300" />
             </div>
           </div>
 
           {/* Title */}
-          <div className="text-center mb-8">
-            <h2 className="text-2xl font-bold text-white mb-2">
-              {isLogin ? 'Bem-vindo de Volta' : 'Criar Nova Conta'}
+          <div className="text-center mb-7">
+            <h2 className="text-xl font-semibold text-white mb-1">
+              {isLogin ? 'Bem-vindo de Volta' : 'Criar Conta'}
             </h2>
-            <p className="text-surface-400 text-sm">
+            <p className="text-zinc-500 text-sm">
               {isLogin
-                ? 'Entre com suas credenciais para acessar o painel'
-                : 'Preencha os dados abaixo para se cadastrar'}
+                ? 'Entre com seu email e senha'
+                : 'Preencha os dados para se cadastrar'}
             </p>
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-3.5">
             {!isLogin && (
               <div className="relative animate-slide-down">
-                <div className="absolute left-4 top-1/2 -translate-y-1/2 text-surface-500">
+                <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500">
                   <User className="w-4 h-4" />
                 </div>
                 <input
@@ -70,42 +65,42 @@ export default function Login() {
                   placeholder="Nome completo"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full pl-11 pr-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-surface-500 focus:outline-none focus:border-blue-400/50 focus:ring-4 focus:ring-blue-500/10 transition-all duration-200"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder-zinc-500 focus:outline-none focus:border-zinc-500/50 focus:ring-1 focus:ring-zinc-500/20 transition-all duration-200"
                   required={!isLogin}
                 />
               </div>
             )}
 
             <div className="relative">
-              <div className="absolute left-4 top-1/2 -translate-y-1/2 text-surface-500">
+              <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500">
                 <Mail className="w-4 h-4" />
               </div>
               <input
                 type="email"
-                placeholder="Seu email"
+                placeholder="Email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full pl-11 pr-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-surface-500 focus:outline-none focus:border-blue-400/50 focus:ring-4 focus:ring-blue-500/10 transition-all duration-200"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder-zinc-500 focus:outline-none focus:border-zinc-500/50 focus:ring-1 focus:ring-zinc-500/20 transition-all duration-200"
                 required
               />
             </div>
 
             <div className="relative">
-              <div className="absolute left-4 top-1/2 -translate-y-1/2 text-surface-500">
+              <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500">
                 <Lock className="w-4 h-4" />
               </div>
               <input
                 type={showPassword ? 'text' : 'password'}
-                placeholder="Sua senha"
+                placeholder="Senha"
                 value={formData.password}
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                className="w-full pl-11 pr-12 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-surface-500 focus:outline-none focus:border-blue-400/50 focus:ring-4 focus:ring-blue-500/10 transition-all duration-200"
+                className="w-full pl-10 pr-11 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white text-sm placeholder-zinc-500 focus:outline-none focus:border-zinc-500/50 focus:ring-1 focus:ring-zinc-500/20 transition-all duration-200"
                 required
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-surface-500 hover:text-surface-300 transition-colors"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300 transition-colors"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -114,59 +109,59 @@ export default function Login() {
             <Button
               type="submit"
               loading={loading}
-              size="lg"
+              size="md"
               variant="primary"
-              className="w-full mt-2"
-              icon={isLogin ? <LogIn className="w-5 h-5" /> : <UserPlus className="w-5 h-5" />}
+              className="w-full mt-1"
+              icon={isLogin ? <LogIn className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}
             >
               {isLogin ? 'Entrar' : 'Criar Conta'}
             </Button>
           </form>
 
           {/* Divider */}
-          <div className="relative my-6">
+          <div className="relative my-5">
             <div className="absolute inset-0 flex items-center">
               <div className="w-full border-t border-white/5" />
             </div>
             <div className="relative flex justify-center">
-              <span className="px-3 bg-surface-900 text-surface-500 text-xs">ou</span>
+              <span className="px-3 bg-[#0d1325] text-zinc-600 text-xs">ou</span>
             </div>
           </div>
 
           {/* Toggle login/register */}
           <button
             onClick={() => setIsLogin(!isLogin)}
-            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-sm text-surface-400 hover:text-white hover:bg-white/5 transition-all duration-200 group"
+            className="w-full flex items-center justify-center gap-1.5 py-2.5 rounded-lg text-sm text-zinc-400 hover:text-zinc-200 hover:bg-white/5 transition-all duration-200 group"
           >
             {isLogin ? (
               <>
-                Não tem conta?{' '}
-                <span className="text-blue-400 font-semibold group-hover:text-blue-300">
+                Não tem conta?
+                <span className="text-zinc-300 font-medium group-hover:text-white">
                   Cadastre-se
                 </span>
-                <ArrowRight className="w-4 h-4 text-blue-400 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5 text-zinc-500 group-hover:translate-x-0.5 transition-transform" />
               </>
             ) : (
               <>
-                Já tem conta?{' '}
-                <span className="text-blue-400 font-semibold group-hover:text-blue-300">
+                Já tem conta?
+                <span className="text-zinc-300 font-medium group-hover:text-white">
                   Faça login
                 </span>
-                <ArrowRight className="w-4 h-4 text-blue-400 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5 text-zinc-500 group-hover:translate-x-0.5 transition-transform" />
               </>
             )}
           </button>
         </div>
 
         {/* Footer text */}
-        <p className="text-center text-surface-600 text-xs mt-6">
+        <p className="text-center text-zinc-600 text-xs mt-5">
           Ao continuar, você concorda com nossos{' '}
-          <a href="#" className="text-blue-400 hover:text-blue-300">
-            Termos de Uso
+          <a href="#" className="text-zinc-400 hover:text-zinc-200 transition-colors">
+            Termos
           </a>{' '}
           e{' '}
-          <a href="#" className="text-blue-400 hover:text-blue-300">
-            Política de Privacidade
+          <a href="#" className="text-zinc-400 hover:text-zinc-200 transition-colors">
+            Privacidade
           </a>
         </p>
       </div>
