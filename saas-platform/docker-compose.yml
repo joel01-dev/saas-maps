@@ -8,6 +8,9 @@ services:
     environment:
       - DATABASE_URL=postgresql://postgres:password@postgres:5432/saas
       - REDIS_URL=redis://redis:6379
+      - JWT_SECRET=change-me-in-production
+      - GOOGLE_MAPS_API_KEY=${GOOGLE_MAPS_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
     depends_on:
       - postgres
       - redis
@@ -15,11 +18,12 @@ services:
       - ./backend/prisma:/app/prisma
 
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      args:
+        - VITE_API_URL=http://localhost:3001
     ports:
-      - "3000:3000"
-    environment:
-      - VITE_API_URL=http://localhost:3001
+      - "3000:80"
     depends_on:
       - backend
 
@@ -41,10 +45,12 @@ services:
 
   worker:
     build: ./backend
-    command: tsx src/queue/processor.ts
+    command: node dist/queue/search.worker.js
     environment:
       - DATABASE_URL=postgresql://postgres:password@postgres:5432/saas
       - REDIS_URL=redis://redis:6379
+      - GOOGLE_MAPS_API_KEY=${GOOGLE_MAPS_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
     depends_on:
       - postgres
       - redis
