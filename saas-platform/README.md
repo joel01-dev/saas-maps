@@ -4,8 +4,55 @@ Plataforma SaaS que utiliza **Google Maps**, **Inteligência Artificial (GPT-4)*
 
 ---
 
+## 🚀 Guia Rápido — Rodar e Testar
+
+> ⚠️ **Importante**: O frontend requer um arquivo `postcss.config.js` na raiz do diretório `frontend/` para compilar o Tailwind CSS. Este arquivo **já está incluído** no projeto.
+
+### Apenas o Frontend (modo standalone — sem backend)
+
+```bash
+# 1. Entre no diretório do frontend
+cd frontend
+
+# 2. Instale as dependências (primeira vez apenas)
+npm install
+
+# 3. Inicie o servidor de desenvolvimento
+npm run dev
+
+# 4. Abra no navegador
+# → http://localhost:3002
+```
+
+**Pronto!** Você verá o design completo com:
+
+- 🏠 **Home** (`/`) — Hero section com orbs flutuantes, gradientes, features, stats, depoimentos, CTA
+- 🔐 **Login** (`/login`) — Background escuro com grid + glassmorphism, inputs estilizados
+- 📊 **Dashboard** (`/dashboard`) — Stat cards com indicadores, formulário de busca, resultados em grid
+- 📋 **Leads** (`/leads`) — Skeleton loading, estados de erro/vazio, cards com hover reveal
+
+> 💡 **Dica**: O frontend funciona em modo standalone. As páginas `/dashboard` e `/leads` tentarão buscar dados da API — espere estados de loading ou vazios se o backend não estiver rodando. A página `/` (Home) e `/login` funcionam 100% offline.
+
+### Stack Completa (frontend + backend + banco de dados)
+
+```bash
+# 1. Clone o repositório
+git clone https://github.com/Joel01-Dev/saas-maps.git
+cd saas-maps
+
+# 2. Suba todos os containers com Docker
+docker-compose up -d
+
+# 3. Acesse no navegador
+# Frontend: http://localhost:3000
+# Backend:  http://localhost:3001
+```
+
+---
+
 ## 📋 Índice
 
+- [Guia Rápido](#-guia-rápido--rodar-e-testar)
 - [Visão Geral](#visão-geral)
 - [Arquitetura](#arquitetura)
 - [Stack Tecnológica](#stack-tecnológica)
