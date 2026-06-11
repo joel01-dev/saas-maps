@@ -18,9 +18,9 @@ const variantStyles: Record<ButtonVariant, string> = {
   secondary:
     'bg-gradient-to-r from-violet-500 to-purple-600 text-white shadow-md shadow-violet-500/20 hover:shadow-lg hover:shadow-violet-500/30 hover:from-violet-600 hover:to-purple-700 active:scale-[0.98]',
   ghost:
-    'bg-transparent text-surface-700 hover:bg-surface-100 active:bg-surface-200',
+    'bg-transparent text-white/70 hover:bg-white/10 active:bg-white/15',
   outline:
-    'border-2 border-surface-300 text-surface-700 hover:border-primary-400 hover:text-primary-600 hover:bg-primary-50/50 active:scale-[0.98]',
+    'border-2 border-white/20 text-white/80 hover:border-primary-400 hover:text-primary-300 hover:bg-primary-500/10 active:scale-[0.98]',
   danger:
     'bg-gradient-to-r from-red-500 to-red-600 text-white shadow-md shadow-red-500/20 hover:shadow-lg hover:shadow-red-500/30 hover:from-red-600 hover:to-red-700 active:scale-[0.98]',
 };

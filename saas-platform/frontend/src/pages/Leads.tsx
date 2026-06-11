@@ -38,7 +38,7 @@ export default function Leads() {
   /* ===== LOADING STATE ===== */
   if (isLoading) {
     return (
-      <div className="bg-slate-50 min-h-screen">
+      <div className="bg-gradient-to-br from-[#05080f] via-[#0a0e1a] to-[#0d1325] min-h-screen">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Header skeleton */}
           <div className="mb-8">
@@ -74,15 +74,15 @@ export default function Leads() {
   /* ===== ERROR STATE ===== */
   if (isError) {
     return (
-      <div className="bg-slate-50 min-h-screen flex items-center justify-center">
+      <div className="bg-gradient-to-br from-[#05080f] via-[#0a0e1a] to-[#0d1325] min-h-screen flex items-center justify-center">
         <div className="text-center animate-fade-in">
-          <div className="w-20 h-20 rounded-2xl bg-red-50 flex items-center justify-center mx-auto mb-6">
+          <div className="w-20 h-20 rounded-2xl bg-red-500/15 flex items-center justify-center mx-auto mb-6">
             <Sparkles className="w-10 h-10 text-red-400" />
           </div>
-          <h3 className="text-lg font-bold text-surface-700 mb-2">
+          <h3 className="text-lg font-bold text-white mb-2">
             Erro ao carregar leads
           </h3>
-          <p className="text-surface-400 mb-4">
+          <p className="text-white/50 mb-4">
             Não foi possível carregar seus leads no momento.
           </p>
           <button
@@ -99,7 +99,7 @@ export default function Leads() {
   /* ===== EMPTY STATE ===== */
   if (!leads || leads.length === 0) {
     return (
-      <div className="bg-slate-50 min-h-screen">
+      <div className="bg-gradient-to-br from-[#05080f] via-[#0a0e1a] to-[#0d1325] min-h-screen">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="mb-8">
             <div className="flex items-center gap-3 mb-2">
@@ -107,10 +107,10 @@ export default function Leads() {
                 <Users className="w-5 h-5 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-surface-900">
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-white">
                   Leads Qualificados
                 </h1>
-                <p className="text-sm text-surface-500">
+                <p className="text-sm text-white/50">
                   Estabelecimentos prontos para contato
                 </p>
               </div>
@@ -119,10 +119,10 @@ export default function Leads() {
 
           <div className="empty-state animate-fade-in">
             <Users className="empty-state-icon" />
-            <h3 className="text-lg font-bold text-surface-600 mb-2">
+            <h3 className="text-lg font-bold text-white/70 mb-2">
               Nenhum lead encontrado
             </h3>
-            <p className="text-surface-400 max-w-md mb-6">
+            <p className="text-white/40 max-w-md mb-6">
               Faça uma busca no Dashboard para encontrar estabelecimentos sem presença
               digital e gerar leads qualificados.
             </p>
@@ -141,7 +141,7 @@ export default function Leads() {
 
   /* ===== LOADED STATE ===== */
   return (
-    <div className="page-enter bg-slate-50 min-h-screen">
+    <div className="page-enter bg-gradient-to-br from-[#05080f] via-[#0a0e1a] to-[#0d1325] min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="mb-8 animate-fade-in-down">
@@ -150,10 +150,10 @@ export default function Leads() {
               <Users className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-surface-900">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-white">
                 Leads Qualificados
               </h1>
-              <p className="text-sm text-surface-500">
+              <p className="text-sm text-white/50">
                 {leads.length} estabelecimento{leads.length !== 1 ? 's' : ''} pronto{leads.length !== 1 ? 's' : ''} para contato
               </p>
             </div>
@@ -161,10 +161,10 @@ export default function Leads() {
         </div>
 
         {/* Summary bar */}
-        <div className="flex flex-wrap items-center gap-4 mb-6 p-4 rounded-2xl bg-white border border-surface-200 animate-fade-in-up">
-          <div className="flex items-center gap-2 text-sm text-surface-500">
+        <div className="flex flex-wrap items-center gap-4 mb-6 p-4 rounded-2xl bg-white/5 border border-white/10 animate-fade-in-up">
+          <div className="flex items-center gap-2 text-sm text-white/50">
             <Filter className="w-4 h-4" />
-            <span className="font-semibold text-surface-700">Filtros rápidos:</span>
+            <span className="font-semibold text-white/80">Filtros rápidos:</span>
           </div>
           {['Todos', 'Alta Prioridade', 'Média Prioridade', 'Baixa Prioridade'].map(
             (filter, i) => (
@@ -172,8 +172,8 @@ export default function Leads() {
                 key={i}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                   i === 0
-                    ? 'bg-primary-50 text-primary-700 ring-1 ring-primary-600/20'
-                    : 'text-surface-500 hover:bg-surface-100 hover:text-surface-700'
+                    ? 'bg-primary-500/15 text-primary-300 ring-1 ring-primary-500/30'
+                    : 'text-white/50 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 {filter}
@@ -195,7 +195,7 @@ export default function Leads() {
                   <span className={`${getScoreColor(score)} group-hover:scale-105 transition-transform`}>
                     Score: {score}
                   </span>
-                  <span className="flex items-center gap-1 text-xs text-surface-400">
+                  <span className="flex items-center gap-1 text-xs text-white/40">
                     <Clock className="w-3 h-3" />
                     {lead.createdAt
                       ? new Date(lead.createdAt).toLocaleDateString('pt-BR')
@@ -208,10 +208,10 @@ export default function Leads() {
                   <span
                     className={`text-[10px] font-bold uppercase tracking-wider ${
                       score >= 70
-                        ? 'text-emerald-600'
+                        ? 'text-emerald-400'
                         : score >= 40
-                        ? 'text-amber-600'
-                        : 'text-red-600'
+                        ? 'text-amber-400'
+                        : 'text-red-400'
                     }`}
                   >
                     {getScoreLabel(score)}
@@ -219,12 +219,12 @@ export default function Leads() {
                 </div>
 
                 {/* Name */}
-                <h3 className="font-bold text-surface-900 text-lg mb-2 leading-tight group-hover:text-blue-600 transition-colors">
+                <h3 className="font-bold text-white text-lg mb-2 leading-tight group-hover:text-blue-400 transition-colors">
                   {est.name || 'Estabelecimento'}
                 </h3>
 
                 {/* Address */}
-                <p className="text-sm text-surface-500 mb-4 flex items-start gap-1.5">
+                <p className="text-sm text-white/50 mb-4 flex items-start gap-1.5">
                   <MapPin className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" />
                   <span className="line-clamp-2">
                     {est.address || est.vicinity || 'Endereço não informado'}
@@ -232,34 +232,34 @@ export default function Leads() {
                 </p>
 
                 {/* Contact info */}
-                <div className="space-y-2 mb-4 p-3 rounded-xl bg-surface-50 border border-surface-100">
+                <div className="space-y-2 mb-4 p-3 rounded-xl bg-white/5 border border-white/10">
                   {est.phone && (
-                    <div className="flex items-center gap-2 text-xs text-surface-600">
-                      <Phone className="w-3.5 h-3.5 text-surface-400" />
+                    <div className="flex items-center gap-2 text-xs text-white/60">
+                      <Phone className="w-3.5 h-3.5 text-white/40" />
                       <span>{est.phone}</span>
                     </div>
                   )}
                   {est.website && (
-                    <div className="flex items-center gap-2 text-xs text-surface-600">
-                      <Globe className="w-3.5 h-3.5 text-surface-400" />
+                    <div className="flex items-center gap-2 text-xs text-white/60">
+                      <Globe className="w-3.5 h-3.5 text-white/40" />
                       <a
                         href={est.website}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-blue-500 hover:text-blue-600 truncate"
+                        className="text-blue-400 hover:text-blue-300 truncate"
                       >
                         {est.website}
                       </a>
                     </div>
                   )}
                   {est.email && (
-                    <div className="flex items-center gap-2 text-xs text-surface-600">
-                      <Mail className="w-3.5 h-3.5 text-surface-400" />
+                    <div className="flex items-center gap-2 text-xs text-white/60">
+                      <Mail className="w-3.5 h-3.5 text-white/40" />
                       <span className="truncate">{est.email}</span>
                     </div>
                   )}
                   {!est.phone && !est.website && !est.email && (
-                    <p className="text-xs text-surface-400 italic">
+                    <p className="text-xs text-white/40 italic">
                       Nenhuma informação de contato disponível
                     </p>
                   )}
@@ -270,7 +270,7 @@ export default function Leads() {
                   {['Sem Site', 'Sem Instagram', 'Sem Google Maps'].map((tag) => (
                     <span
                       key={tag}
-                      className="px-2 py-0.5 rounded-md bg-red-50 text-red-600 text-[10px] font-semibold"
+                      className="px-2 py-0.5 rounded-md bg-red-500/15 text-red-400 text-[10px] font-semibold"
                     >
                       {tag}
                     </span>
