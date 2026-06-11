@@ -388,5 +388,5 @@ Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para ma
 ---
 
 <p align="center">
-  Feito com ❤️ por <a href="https://github.com/Joel01-Dev">Joel01-Dev</a>
+  Feito por <a href="https://github.com/Joel01-Dev">Joel01-Dev</a>
 </p>
