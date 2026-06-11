@@ -71,18 +71,18 @@ export default function Home() {
         </div>
 
         {/* Bottom fade */}
-        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-slate-50 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#05080f] to-transparent" />
       </section>
 
       {/* ===== FEATURES ===== */}
-      <section className="bg-slate-50 py-24">
+      <section className="bg-gradient-to-b from-[#080c1a] to-[#0a0e1a] py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section header */}
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-surface-900 mb-4">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">
               Como Funciona
             </h2>
-            <p className="text-lg text-surface-500 max-w-2xl mx-auto">
+            <p className="text-lg text-white/50 max-w-2xl mx-auto">
               Três etapas simples para encontrar e converter leads de alto valor
             </p>
           </div>
@@ -94,30 +94,21 @@ export default function Home() {
                 title: 'Busca por Localização',
                 description:
                   'Escolha uma região no mapa e nossa plataforma varre automaticamente todos os estabelecimentos comerciais da área.',
-                color: 'blue',
                 gradient: 'from-blue-500 to-cyan-500',
-                bg: 'bg-blue-50',
-                text: 'text-blue-600',
               },
               {
                 icon: <Bot className="w-8 h-8" />,
                 title: 'Verificação Inteligente',
                 description:
                   'Nossa IA analisa sites, redes sociais e presença digital de cada estabelecimento encontrado.',
-                color: 'violet',
                 gradient: 'from-violet-500 to-purple-500',
-                bg: 'bg-violet-50',
-                text: 'text-violet-600',
               },
               {
                 icon: <Users className="w-8 h-8" />,
                 title: 'Leads Qualificados',
                 description:
                   'Receba uma lista priorizada de negócios que mais precisam de presença digital, prontos para contato.',
-                color: 'emerald',
                 gradient: 'from-emerald-500 to-green-500',
-                bg: 'bg-emerald-50',
-                text: 'text-emerald-600',
               },
             ].map((feature, i) => (
               <div
@@ -129,10 +120,10 @@ export default function Home() {
                 >
                   {feature.icon}
                 </div>
-                <h3 className="text-xl font-bold text-surface-900 mb-3">
+                <h3 className="text-xl font-bold text-white mb-3">
                   {feature.title}
                 </h3>
-                <p className="text-surface-500 leading-relaxed">
+                <p className="text-white/50 leading-relaxed">
                   {feature.description}
                 </p>
               </div>
@@ -142,7 +133,7 @@ export default function Home() {
       </section>
 
       {/* ===== STATS ===== */}
-      <section className="bg-white py-20">
+      <section className="bg-gradient-to-b from-[#0a0e1a] to-[#080c1a] py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
@@ -152,10 +143,10 @@ export default function Home() {
               { value: '24h', label: 'Suporte Dedicado', color: 'amber' },
             ].map((stat, i) => (
               <div key={i} className={`stat-card stat-card-${stat.color} text-center stagger-${i + 1}`}>
-                <div className="text-3xl font-extrabold text-surface-900 mb-1">
+                <div className="text-3xl font-extrabold text-white mb-1">
                   {stat.value}
                 </div>
-                <div className="text-sm text-surface-500 font-medium">
+                <div className="text-sm text-white/50 font-medium">
                   {stat.label}
                 </div>
               </div>
@@ -165,10 +156,10 @@ export default function Home() {
       </section>
 
       {/* ===== TESTIMONIALS / SOCIAL PROOF ===== */}
-      <section className="bg-slate-50 py-24">
+      <section className="bg-gradient-to-b from-[#080c1a] to-[#0a0e1a] py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-surface-900 mb-4">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">
               O Que Nossos Clientes Dizem
             </h2>
           </div>
@@ -203,12 +194,12 @@ export default function Home() {
                     <Star key={j} className="w-5 h-5 fill-amber-400 text-amber-400" />
                   ))}
                 </div>
-                <p className="text-surface-600 leading-relaxed mb-6 italic">
+                <p className="text-white/60 leading-relaxed mb-6 italic">
                   "{testimonial.quote}"
                 </p>
                 <div>
-                  <p className="font-bold text-surface-900">{testimonial.author}</p>
-                  <p className="text-sm text-surface-500">{testimonial.role}</p>
+                  <p className="font-bold text-white">{testimonial.author}</p>
+                  <p className="text-sm text-white/50">{testimonial.role}</p>
                 </div>
               </div>
             ))}
@@ -217,8 +208,9 @@ export default function Home() {
       </section>
 
       {/* ===== CTA ===== */}
-      <section className="py-24 animated-gradient">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="py-24 animated-gradient relative overflow-hidden">
+        <div className="absolute inset-0 bg-grid opacity-20" />
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">
             Pronto para Encontrar Seus Próximos Clientes?
           </h2>
@@ -240,7 +232,7 @@ export default function Home() {
       </section>
 
       {/* ===== FOOTER ===== */}
-      <footer className="bg-surface-900 text-surface-400 py-12">
+      <footer className="bg-[#05080f] border-t border-white/5 text-white/40 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-2">
@@ -251,9 +243,9 @@ export default function Home() {
               © {new Date().getFullYear()} SaaS Maps. Todos os direitos reservados.
             </p>
             <div className="flex gap-6 text-sm">
-              <a href="#" className="hover:text-white transition-colors">Privacidade</a>
-              <a href="#" className="hover:text-white transition-colors">Termos</a>
-              <a href="#" className="hover:text-white transition-colors">Contato</a>
+              <a href="#" className="hover:text-white/80 transition-colors">Privacidade</a>
+              <a href="#" className="hover:text-white/80 transition-colors">Termos</a>
+              <a href="#" className="hover:text-white/80 transition-colors">Contato</a>
             </div>
           </div>
         </div>

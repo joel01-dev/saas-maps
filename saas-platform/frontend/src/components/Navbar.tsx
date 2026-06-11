@@ -17,7 +17,7 @@ export default function Navbar() {
   const isActive = (href: string) => location.pathname === href;
 
   return (
-    <nav className="sticky top-0 z-50 glass border-b border-white/20">
+    <nav className="sticky top-0 z-50 glass border-b border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
@@ -44,10 +44,10 @@ export default function Navbar() {
               <Link
                 key={item.href}
                 to={item.href}
-                className={`relative px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
+              className={`relative px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
                   isActive(item.href)
-                    ? 'text-primary-600 bg-primary-50'
-                    : 'text-surface-600 hover:text-surface-900 hover:bg-surface-100'
+                    ? 'text-primary-300 bg-primary-500/15'
+                    : 'text-white/60 hover:text-white hover:bg-white/5'
                 }`}
               >
                 {item.label}
@@ -64,36 +64,36 @@ export default function Navbar() {
             <div className="relative">
               <button
                 onClick={() => setUserMenuOpen(!userMenuOpen)}
-                className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium text-surface-700 hover:bg-surface-100 transition-colors"
+                className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium text-white/70 hover:bg-white/10 transition-colors"
               >
                 <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-violet-500 flex items-center justify-center shadow-sm">
                   <User className="w-4 h-4 text-white" />
                 </div>
-                <span className="hidden sm:inline">Minha Conta</span>
-                <ChevronDown className={`w-4 h-4 text-surface-400 transition-transform duration-200 ${userMenuOpen ? 'rotate-180' : ''}`} />
+                <span className="hidden sm:inline text-white/70">Minha Conta</span>
+                <ChevronDown className={`w-4 h-4 text-white/40 transition-transform duration-200 ${userMenuOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {userMenuOpen && (
                 <>
                   <div className="fixed inset-0 z-10" onClick={() => setUserMenuOpen(false)} />
-                  <div className="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-lg border border-surface-200 overflow-hidden z-20 animate-scale-in origin-top-right">
-                    <div className="p-3 border-b border-surface-100">
-                      <p className="text-sm font-semibold text-surface-900">
+                  <div className="absolute right-0 mt-2 w-56 bg-[#0d1325] rounded-2xl shadow-2xl border border-white/10 overflow-hidden z-20 animate-scale-in origin-top-right backdrop-blur-2xl">
+                    <div className="p-3 border-b border-white/5">
+                      <p className="text-sm font-semibold text-white">
                         {user?.name || 'Olá, Usuário'}
                       </p>
-                      <p className="text-xs text-surface-500">
+                      <p className="text-xs text-white/50">
                         {user?.email || 'convidado@saasmaps.com'}
                       </p>
                     </div>
                     <div className="p-1">
-                      <button className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors text-surface-700 hover:bg-surface-100">
+                      <button className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors text-white/70 hover:bg-white/10">
                         <Settings className="w-4 h-4" />
                         Configurações
                       </button>
                       {isAuthenticated ? (
-                        <button
+                      <button
                           onClick={logout}
-                          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors text-red-600 hover:bg-red-50"
+                          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors text-red-400 hover:bg-red-500/15"
                         >
                           <LogOut className="w-4 h-4" />
                           Sair
@@ -102,7 +102,7 @@ export default function Navbar() {
                         <Link
                           to="/login"
                           onClick={() => setUserMenuOpen(false)}
-                          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors text-primary-600 hover:bg-primary-50"
+                          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors text-primary-400 hover:bg-primary-500/15"
                         >
                           <LogIn className="w-4 h-4" />
                           Entrar
@@ -117,7 +117,7 @@ export default function Navbar() {
             {/* Mobile menu button */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden p-2 rounded-lg text-surface-600 hover:bg-surface-100 transition-colors"
+                className="md:hidden p-2 rounded-lg text-white/60 hover:bg-white/10 transition-colors"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -127,7 +127,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-surface-200 bg-white animate-slide-down">
+        <div className="md:hidden border-t border-white/10 bg-[#0a0e1a] animate-slide-down">
           <div className="px-4 py-3 space-y-1">
             {navItems.map((item) => (
               <Link
@@ -136,8 +136,8 @@ export default function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className={`block px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
                   isActive(item.href)
-                    ? 'bg-primary-50 text-primary-600'
-                    : 'text-surface-600 hover:bg-surface-100'
+                    ? 'bg-primary-500/15 text-primary-300'
+                    : 'text-white/60 hover:text-white hover:bg-white/5'
                 }`}
               >
                 {item.label}

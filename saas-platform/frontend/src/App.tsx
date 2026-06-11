@@ -14,7 +14,7 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <Router>
-        <div className="min-h-screen bg-gray-50">
+        <div className="min-h-screen bg-gradient-to-br from-[#05080f] via-[#0a0e1a] to-[#0d1325]">
           <Navbar />
           <Routes>
             <Route path="/" element={<Home />} />

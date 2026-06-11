@@ -94,7 +94,7 @@ export default function Dashboard() {
   return (
     <div className="page-enter">
       {/* Page background */}
-      <div className="bg-slate-50 min-h-screen">
+      <div className="bg-gradient-to-br from-[#05080f] via-[#0a0e1a] to-[#0d1325] min-h-screen">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Header */}
           <div className="mb-8 animate-fade-in-down">
@@ -103,10 +103,10 @@ export default function Dashboard() {
                 <BarChart3 className="w-5 h-5 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-surface-900">
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-white">
                   Dashboard
                 </h1>
-                <p className="text-sm text-surface-500">
+                <p className="text-sm text-white/50">
                   Visão geral dos seus leads e buscas
                 </p>
               </div>
@@ -129,17 +129,17 @@ export default function Dashboard() {
                   <span
                     className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
                       stat.changePositive
-                        ? 'bg-emerald-50 text-emerald-700'
-                        : 'bg-red-50 text-red-700'
+                        ? 'bg-emerald-500/15 text-emerald-400'
+                        : 'bg-red-500/15 text-red-400'
                     }`}
                   >
                     {stat.change}
                   </span>
                 </div>
-                <p className="text-3xl font-extrabold text-surface-900 mb-1">
+                <p className="text-3xl font-extrabold text-white mb-1">
                   {stat.value}
                 </p>
-                <p className="text-sm text-surface-500 font-medium">
+                <p className="text-sm text-white/50 font-medium">
                   {stat.label}
                 </p>
               </div>
@@ -149,12 +149,12 @@ export default function Dashboard() {
           {/* Search Section */}
           <div className="card-static p-6 sm:p-8 mb-8 animate-fade-in-up">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center">
-                <Search className="w-5 h-5 text-blue-600" />
+              <div className="w-10 h-10 rounded-xl bg-blue-500/15 flex items-center justify-center">
+                <Search className="w-5 h-5 text-blue-400" />
               </div>
               <div>
-                <h2 className="text-xl font-bold text-surface-900">Nova Busca</h2>
-                <p className="text-sm text-surface-500">
+                <h2 className="text-xl font-bold text-white">Nova Busca</h2>
+                <p className="text-sm text-white/50">
                   Encontre estabelecimentos sem presença digital
                 </p>
               </div>
@@ -163,11 +163,11 @@ export default function Dashboard() {
             <form onSubmit={handleSearch} className="space-y-5">
               {/* Map Picker */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-semibold text-surface-700 mb-2">
-                  <MapPin className="w-4 h-4 text-blue-500" />
+                <label className="flex items-center gap-2 text-sm font-semibold text-white/80 mb-2">
+                  <MapPin className="w-4 h-4 text-blue-400" />
                   Selecione a Localização
                 </label>
-                <div className="rounded-xl overflow-hidden border border-surface-200 shadow-inner">
+                <div className="rounded-xl overflow-hidden border border-white/10 shadow-inner">
                   <MapPicker onSelect={setLocation} />
                 </div>
               </div>
@@ -175,8 +175,8 @@ export default function Dashboard() {
               {/* Radius & Category */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="flex items-center gap-2 text-sm font-semibold text-surface-700 mb-2">
-                    <Target className="w-4 h-4 text-blue-500" />
+                  <label className="flex items-center gap-2 text-sm font-semibold text-white/80 mb-2">
+                    <Target className="w-4 h-4 text-blue-400" />
                     Raio de Busca (metros)
                   </label>
                   <div className="relative">
@@ -190,20 +190,20 @@ export default function Dashboard() {
                       max={50000}
                       step={500}
                     />
-                    <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-surface-400">
+                    <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-white/40">
                       m
                     </span>
                   </div>
                   {radius >= 20000 && (
-                    <p className="text-xs text-amber-600 mt-1.5">
+                    <p className="text-xs text-amber-400 mt-1.5">
                       Raios muito grandes podem demorar mais na busca
                     </p>
                   )}
                 </div>
 
                 <div>
-                  <label className="flex items-center gap-2 text-sm font-semibold text-surface-700 mb-2">
-                    <Filter className="w-4 h-4 text-blue-500" />
+                  <label className="flex items-center gap-2 text-sm font-semibold text-white/80 mb-2">
+                    <Filter className="w-4 h-4 text-blue-400" />
                     Categoria
                   </label>
                   <input
@@ -218,7 +218,7 @@ export default function Dashboard() {
 
               {/* Submit */}
               <div className="flex items-center justify-between pt-2">
-                <p className="text-xs text-surface-400">
+                <p className="text-xs text-white/40">
                   {results.length > 0
                     ? `${results.length} resultados encontrados`
                     : 'Defina os parâmetros e busque'}
@@ -239,10 +239,10 @@ export default function Dashboard() {
           {results.length > 0 && (
             <div className="animate-fade-in-up">
               <div className="flex items-center gap-3 mb-5">
-                <div className="w-8 h-8 rounded-lg bg-violet-50 flex items-center justify-center">
-                  <Building2 className="w-4 h-4 text-violet-600" />
+                <div className="w-8 h-8 rounded-lg bg-violet-500/15 flex items-center justify-center">
+                  <Building2 className="w-4 h-4 text-violet-400" />
                 </div>
-                <h2 className="text-lg font-bold text-surface-900">
+                <h2 className="text-lg font-bold text-white">
                   Resultados ({results.length})
                 </h2>
               </div>
@@ -259,19 +259,19 @@ export default function Dashboard() {
                         Score: {est.aiScore}
                       </span>
                       {est.rating && (
-                        <span className="text-xs text-surface-400 flex items-center gap-1">
+                        <span className="text-xs text-white/40 flex items-center gap-1">
                           ★ {est.rating}
                         </span>
                       )}
                     </div>
 
                     {/* Name */}
-                    <h3 className="font-bold text-surface-900 text-lg mb-1.5 leading-tight">
+                    <h3 className="font-bold text-white text-lg mb-1.5 leading-tight">
                       {est.name}
                     </h3>
 
                     {/* Address */}
-                    <p className="text-sm text-surface-500 mb-4 flex items-start gap-1.5">
+                    <p className="text-sm text-white/50 mb-4 flex items-start gap-1.5">
                       <MapPin className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" />
                       <span className="line-clamp-2">{est.vicinity || est.address || 'Endereço não disponível'}</span>
                     </p>
@@ -283,14 +283,14 @@ export default function Dashboard() {
                           href={est.website}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-100 text-surface-600 text-xs font-medium hover:bg-surface-200 transition-colors"
+                          className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/10 text-white/60 text-xs font-medium hover:bg-white/20 transition-colors"
                         >
                           <Globe className="w-3.5 h-3.5" />
                           Site
                         </a>
                       )}
                       {est.phone && (
-                        <span className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-100 text-surface-600 text-xs font-medium">
+                        <span className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/10 text-white/60 text-xs font-medium">
                           <Phone className="w-3.5 h-3.5" />
                           {est.phone}
                         </span>
@@ -306,10 +306,10 @@ export default function Dashboard() {
           {results.length === 0 && !searching && (
             <div className="empty-state animate-fade-in">
               <Search className="empty-state-icon" />
-              <h3 className="text-lg font-bold text-surface-600 mb-2">
+              <h3 className="text-lg font-bold text-white/70 mb-2">
                 Nenhum resultado ainda
               </h3>
-              <p className="text-surface-400 max-w-md">
+              <p className="text-white/40 max-w-md">
                 Selecione uma localização no mapa e clique em "Buscar Estabelecimentos"
                 para encontrar leads qualificados.
               </p>
